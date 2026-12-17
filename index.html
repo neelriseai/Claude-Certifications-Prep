@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude certification prep</title>
+<meta name="claude:search" content="One study app for three Claude certification exams: CCAO-F Associate, CCAR-F Architect and CCDV-F Developer. You choose any study period, and it spreads the lessons, hands-on builds, quizzes and mock exams over your days. It has 81 scenario lessons, module quizzes, hard sets, six timed mocks, spaced flashcards and one-page summaries. A yellow page with a tiffin whose tiers fill up as lessons are finished.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1023);--ink:light-dark(#2a1533,#f6eef9);--soft:light-dark(#fdf1cf,#2c1b36);--mute:light-dark(#655070,#c3b0cd);--line:light-dark(#d9cbdf,#4b3557);--sun:#f5b820;--dk:#2a1533;--good:light-dark(#1f6b35,#7fd99a);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Hind,sans-serif;line-height:1.1;margin:0 0 .4em}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:27px;margin-top:1em}h3{font-size:20px}h1:focus{outline:0}
+p{margin:0 0 .8em;max-width:68ch}ul,ol{padding-left:1.2em;margin:0 0 1em;max-width:68ch}li{margin:.3em 0}a{color:inherit}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid light-dark(#37479b,#f5b820);outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding:0 18px}.n{max-width:760px}
+.b{background:var(--dk);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:600}
+.b.s{background:transparent;color:inherit;border:2px solid currentColor;padding:8px 18px}
+:is(.pg) .b:not(.s){background:light-dark(#2a1533,#f5b820);color:light-dark(#fff,#2a1533)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.mu{color:var(--mute)}.sm{font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--dk);color:#fff}header .w{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+@media(max-width:480px){header .w{padding:0 8px}header nav a{padding:11px 7px!important;font-size:15px}}
+header a{color:#fff;text-decoration:none;padding:11px 12px;font-weight:500}#top{border-bottom:1px solid #ffffff2e}#sub a{color:#fff}header a[aria-current]{box-shadow:inset 0 -4px var(--sun)}
+</style>
+<header><nav class="w" id="top" aria-label="Exams"><a href="#all" data-x="all">All exams</a></nav><nav class="w" id="sub" aria-label="This exam" hidden><a data-k="home">Plan</a><a data-k="learn">Learn</a><a data-k="tests">Tests</a><a data-k="revise">Revise</a><a data-k="sheet">One page</a></nav></header>
+<style>
+.hero{background:var(--sun);color:var(--dk);padding:38px 0 44px}.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tif{max-width:430px;width:100%;margin:auto;position:relative;padding:34px 22px 0}
+.tif::before{content:'';position:absolute;inset:0 4px 10px;border:9px solid #8d8794;border-radius:40px 40px 12px 12px}
+.tif a{position:relative;display:flex;justify-content:space-between;align-items:center;color:#fff;text-decoration:none;padding:0 18px;border-bottom:4px solid #d9d5dd;border-radius:5px;font-weight:600}
+.tif i{display:inline-block;width:12px;height:12px;border:2px solid #fff;border-radius:50%;margin-left:4px}.tif i.on{background:#fff}
+.days{list-style:none;padding:0;max-width:none;margin:0}.days>li{display:grid;grid-template-columns:130px 1fr;gap:6px 20px;padding:16px 0;border-top:1px solid var(--line);margin:0}
+.days .now{background:var(--soft);margin:0 -14px;padding-inline:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:22px;text-decoration:none;background:var(--bg)}
+button.chip{background:var(--bg)}.chip.ok{border-color:var(--good);color:var(--good)}.chip[aria-pressed=true]{background:var(--dk);color:#fff;border-color:var(--sun)}
+section.pg{padding:34px 0 60px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;gap:26px}.days>li{grid-template-columns:1fr}}
+.mod{border-top:6px solid var(--c);padding:16px 0 26px}.les{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}.les b{font-weight:500;flex:1}
+.band{background:var(--c);color:#fff;padding:20px 0}.band p{margin:0}.steps{display:flex;gap:18px;font-weight:600;margin-top:6px}.steps span{opacity:.75}.steps .on{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.gw{display:grid;grid-template-columns:64px 1fr;gap:10px 14px;margin:0 0 20px;max-width:68ch}.gw dt{font-weight:600;color:var(--mute)}.gw dd{margin:0}
+.hook{font:700 clamp(25px,4vw,34px)/1.15 'Baloo 2',Hind,sans-serif;background:var(--sun);color:var(--dk);padding:22px 24px;border-radius:14px;margin:20px 0}
+.note{background:var(--soft);padding:14px 18px;border-radius:10px;margin:12px 0}.note p:last-child{margin:0}
+textarea{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--mute);border-radius:10px;padding:10px;min-height:76px}
+.op{display:grid;grid-template-columns:26px 1fr;gap:10px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;align-items:start}
+.op::before{content:'';width:20px;height:20px;border:2px solid var(--mute);border-radius:50%;margin-top:2px}.op.mul::before{border-radius:5px}.op[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}.op[aria-pressed=true]::before{background:var(--ink);border-color:var(--ink)}
+.op.r{border-color:var(--good)}.op.x{border-color:var(--bad)}.op small{display:block;font-weight:600;font-size:14px}.op.r small{color:var(--good)}.op.x small{color:var(--bad)}.op:disabled{opacity:1;cursor:default}
+.st{font-size:19px;line-height:1.5;font-weight:500}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:14px 0}.grid button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:0}.grid .an{background:var(--soft);border-color:var(--mute)}.grid .fl{border:3px solid #d24a2f}.grid [aria-current]{outline:3px solid var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 12px;margin:12px 0;max-width:640px}.bar div{grid-column:1/3;height:14px;background:var(--soft);border-radius:7px;overflow:hidden}.bar div span{display:block;height:100%;background:var(--c)}.bar b{text-align:right}
+.cd{white-space:pre!important;overflow-x:auto!important;overflow-wrap:normal!important}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:10px;padding:14px;font:15px/1.5 ui-monospace,monospace;margin:6px 0 14px}
+.ck{display:flex;gap:12px;padding:10px 0;align-items:start;max-width:72ch;cursor:pointer}.ck input{width:24px;height:24px;flex:none;accent-color:#2c6e3f}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600;padding:10px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}@media(max-width:600px){.stack tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.stack td,.stack th{display:block;border:0;padding:2px 0}}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.big{font:700 64px/1 'Baloo 2',sans-serif}
+[hidden]{display:none!important}
+.per{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.per label{display:grid;gap:4px}.per input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1.5px solid var(--mute);border-radius:10px;background:var(--bg);color:inherit}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:10px}@media(max-width:900px){.hub{grid-template-columns:1fr}}
+.mini{display:flex;gap:4px;margin:14px 0}.mini span{height:34px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--c) 28%,var(--bg))}.mini i{display:block;height:100%;background:var(--c)}
+</style>
+<main id="m"><p class="w" style="padding-block:30px">Opening your plan...</p></main>
+<script>window.CERTS={}</script>
+<script src="exams/ccao/config.js"></script><script src="exams/ccao/lessons.js"></script><script src="exams/ccao/builds.js"></script><script src="exams/ccao/questions.js"></script><script src="exams/ccao/mocks.js"></script>
+<script src="exams/ccar/config.js"></script><script src="exams/ccar/lessons.js"></script><script src="exams/ccar/builds.js"></script><script src="exams/ccar/questions.js"></script><script src="exams/ccar/mocks.js"></script>
+<script src="exams/ccdv/config.js"></script><script src="exams/ccdv/lessons.js"></script><script src="exams/ccdv/builds.js"></script><script src="exams/ccdv/questions.js"></script><script src="exams/ccdv/mocks.js"></script>
+<script src="app.js"></script></body></html>
