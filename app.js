@@ -16,7 +16,9 @@ let C,S,Q,LESSONS,MODS,BUILDS,QUIZ,HARD,MOCK1,MOCK2,RULES,SCEN,at='home';
 function load(c){let s=mem[c.id];if(!s){s={};try{s=JSON.parse(localStorage.getItem(c.key)||'{}')||{}}catch(e){}}
 s={done:{},miss:{},card:{},own:{},bt:{},bn:{},best:{},run:null,old:[],...s};
 if(!s.exam){const len=gap(c.start,c.exam);if(today()>c.exam){s.start=today();s.exam=add(today(),len)}else{s.start=c.start;s.exam=c.exam}}
-if(!s.start)s.start=add(s.exam,-gap(c.start,c.exam));return mem[c.id]=s}
+if(!s.start)s.start=add(s.exam,-gap(c.start,c.exam));unhold(s);return mem[c.id]=s}
+// a lesson question borrows s.run, and the test that it interrupts waits in s.hold
+const unhold=s=>{if(s.run?.less!=null){s.run=s.hold||null;s.hold=null}};
 const save=()=>{try{localStorage.setItem(C.key,JSON.stringify(S))}catch(e){}};
 function use(c){if(C===c)return;C=c;({LESSONS,MODS,BUILDS,QUIZ,HARD,MOCK1,MOCK2,RULES,SCEN}=c);S=load(c);Q={};
 LESSONS.forEach((l,i)=>Q['L'+i]=[l.m,...l.q]);[['Q',QUIZ],['A',MOCK1],['B',MOCK2],['H',HARD]].forEach(([p,a])=>a.forEach((q,i)=>Q[p+i]=q))}
@@ -113,7 +115,7 @@ const sheet=()=>show(pg(`<h1>One page</h1><h2>Five rules that settle most questi
 ${C.sheet()}<button class="b" data-a="tick" data-v="sheet">${S.done.sheet?'Read again':'I have read it'}</button>`,''));
 const LOG=['Exam booked, the date set on the plan page, and the time zone checked','Name on the booking matches my government ID exactly','OnVUE system test passed on the laptop and network I will use (a company network may block it)','Desk cleared, phone away, and no notes: the exam is closed book','Route and arrival time planned, if I am going to a test centre','Last look at the one page, then stop studying this evening'];
 const logi=()=>{const t=S.bt.logi||[];show(pg(`<h1>Exam-day checks</h1><p>Do the first three this week, not on the last day.</p>${LOG.map((s,k)=>`<label class="ck"><input type="checkbox" id="lg${k}" data-bt="logi" data-k="${k}" ${t[k]?'checked':''}><span>${s}</span></label>`).join('')}<p class="mu">Register through <a href="https://anthropic-partners.skilljar.com/page/partner-certifications">Anthropic Partner Academy</a> with your work email. Scheduling is on <a href="https://www.pearsonvue.com/us/en/anthropic.html">Pearson VUE</a>.</p><a class="chip" href="#home">Back to the plan</a>`))};
-function route(){const raw=location.hash.slice(1),mt=raw.match(/^(cc[a-z]+)-(.+)$/),c=mt&&window.CERTS[mt[1]];
+function route(){if(C)unhold(S);const raw=location.hash.slice(1),mt=raw.match(/^(cc[a-z]+)-(.+)$/),c=mt&&window.CERTS[mt[1]];
 if(!c&&!ONE){at='all';$('#sub').hidden=true;document.title='Claude certification prep';mark();return hub()}
 use(c||C||ALL[0]);const h=at=c?mt[2]:raw||'home',n=+h.split('-')[1];$('#sub').hidden=false;document.title=C.code+' prep';mark();
 if(h[0]==='l'&&LESSONS[n]){stage=0;open=close=false;lesson(n)}else if(/^build-/.test(h)&&BUILDS[n])build(n);else if(/^module-/.test(h)&&MODS[n])show(pg(`<h1>Module ${n+1} of ${MODS.length}</h1>${modH(n)}`));
@@ -125,13 +127,13 @@ document.querySelectorAll('#top a').forEach(a=>on(a,at==='all'?a.dataset.x==='al
 if(at!=='all')document.querySelectorAll('#sub a').forEach(a=>{const k=a.dataset.k;a.href='#'+C.id+'-'+k;on(a,k===h||k==='learn'&&/^(lesson|module|build)/.test(h)||k==='tests'&&/^(start|quiz|result)/.test(h))})}
 addEventListener('hashchange',route);
 const said=()=>{const P=plan(C,S),m=Math.max(...P.map(d=>d.min));return `${P.length} study ${P.length===1?'day':'days'}, up to ${hm(m)} a day.${m>300?' That is tight. A longer period would make it lighter.':''}`};
-const A={open(){open=true;lesson(cur())},close(){close=true;lesson(cur())},stage(v){stage=+v;close=false;lesson(cur())},prove(v){S.run={kind:'l'+v,name:'',exam:0,list:[{k:'L'+v,o:shuf(Q['L'+v][2].map((_,j)=>j)),p:[]}],i:0,less:+v};stage=3;lesson(+v)},
+const A={open(){open=true;lesson(cur())},close(){close=true;lesson(cur())},stage(v){stage=+v;close=false;lesson(cur())},prove(v){if(S.run&&S.run.less==null)S.hold=S.run;S.run={kind:'l'+v,name:'',exam:0,list:[{k:'L'+v,o:shuf(Q['L'+v][2].map((_,j)=>j)),p:[]}],i:0,less:+v};stage=3;lesson(+v)},
 pick(v){const r=S.run,x=r.list[r.i],n=Q[x.k][3];v=+v;if(n===1)x.p=[v];else if(x.p.includes(v))x.p=x.p.filter(j=>j!==v);else if(x.p.length<n)x.p.push(v);else{$('#hint').textContent=`This one needs exactly ${n}. Clear one first.`;return}save();M.querySelectorAll('.op').forEach(b=>b.setAttribute('aria-pressed',x.p.includes(+b.dataset.v)))},
 sub(v){const r=S.run,x=r.list[r.i],n=Q[x.k][3];if(x.p.length!==n){$('#hint').textContent=`Choose ${n>1?n+' answers':'an answer'} first.`;return}x.s=+v;note(x,+v);save();question()},
 why(v){const k=S.run.list[S.run.i].k;S.miss[k]={...S.miss[k],r:v};save();M.querySelectorAll('[data-a=why]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))},
 nx(){const r=S.run;if(r.i<r.list.length-1)r.i++;else if(r.exam)r.i=0;else return finish();r.grid=0;save();question()},pv(){S.run.i--;S.run.grid=0;save();question()},go(v){S.run.i=+v;S.run.grid=0;save();question()},flag(){const x=S.run.list[S.run.i];x.f=!x.f;save();question()},
 fin(){const r=S.run;if(r.sure)finish();else{r.sure=1;r.grid=1;question();const b=$('[data-a=fin]');b.scrollIntoView({block:'center'});b.focus()}},
-ldone(){const i=S.run.less;S.done['l'+i]=1;S.card[i]=S.card[i]||{b:0,d:plus(1)};S.run=null;save();const n=next();const same=lm(LESSONS[i].m).find(x=>!S.done['l'+x]);nav(same!=null?'lesson-'+same:'module-'+LESSONS[i].m)},
+ldone(){const i=S.run.less;S.done['l'+i]=1;S.card[i]=S.card[i]||{b:0,d:plus(1)};unhold(S);save();const n=next();const same=lm(LESSONS[i].m).find(x=>!S.done['l'+x]);nav(same!=null?'lesson-'+same:'module-'+LESSONS[i].m)},
 resume(){at==='quiz'?question():nav('quiz')},drop(v){S.run=null;go(v)},
 flip(){flip=true;revise()},card(v){const i=due()[0],c=S.card[i]||{b:0};flip=false;if(+v){c.b=Math.min(3,c.b+1);c.d=plus(gap(S.start,S.exam)>10?[1,1,3,7][c.b]:c.b);const last=+S.exam.replace(/-/g,'')-0,tm=plus(1);if(c.d>=last&&tm<last){const e=D(S.exam);e.setDate(e.getDate()-1);c.d=Math.max(tm,day(e))}}else{c.b=0;c.d=day();c.n=Date.now()}S.card[i]=c;if(!due().length&&LESSONS.every((l,i)=>S.done['l'+i]))S.done.cards=1;save();revise()},all(){LESSONS.forEach((l,i)=>{if(S.done['l'+i])S.card[i]={b:S.card[i]?.b||0,d:0}});save();revise()},
 period(){const a=$('#p0').value,b=$('#p1').value,m=$('#pm');if(!a||!b)return m.textContent='Choose both dates first.';if(b<=a)return m.textContent='The exam date must be after the first day.';if(gap(a,b)>366)return m.textContent='Choose a period of one year or less.';

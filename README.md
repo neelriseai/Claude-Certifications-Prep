@@ -35,7 +35,8 @@ exams/<exam>/
   builds.js           hands-on projects
   questions.js        quizzes and hard set
   mocks.js            mock exams
-tests/test_app.py     full test in a real browser
+tests/test_app.py     planner and complete run of each exam
+tests/test_content.py every question, link and button
 ```
 
 To change the default dates, edit `config.js` of that exam.
@@ -46,6 +47,7 @@ To change the default dates, edit `config.js` of that exam.
 pip install playwright
 playwright install chromium
 python tests/test_app.py
+python tests/test_content.py
 ```
 
 ## Please note
